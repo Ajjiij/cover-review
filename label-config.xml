@@ -1,0 +1,25 @@
+<View>
+  <Header value="封面盲评 · 对照原始商品图，判断哪版可以直接发布"/>
+  <Image name="reference" value="$reference" maxWidth="300px"/>
+  <View style="display:flex;gap:24px">
+    <View style="flex:1;min-width:0">
+      <Header value="方案 A"/>
+      <Image name="image_a" value="$a"/>
+      <Choices name="issues_a" toName="image_a" choice="multiple">
+        <Choice value="商品变形"/><Choice value="文字失真"/><Choice value="裁切不当"/><Choice value="背景不合适"/>
+      </Choices>
+    </View>
+    <View style="flex:1;min-width:0">
+      <Header value="方案 B"/>
+      <Image name="image_b" value="$b"/>
+      <Choices name="issues_b" toName="image_b" choice="multiple">
+        <Choice value="商品变形"/><Choice value="文字失真"/><Choice value="裁切不当"/><Choice value="背景不合适"/>
+      </Choices>
+    </View>
+  </View>
+  <Header value="哪一版可以发布？"/>
+  <Choices name="winner" toName="reference" choice="single-radio" required="true">
+    <Choice value="A 可以发布" alias="A"/><Choice value="B 可以发布" alias="B"/>
+    <Choice value="两版都可以" alias="tie"/><Choice value="两版都不行" alias="neither"/>
+  </Choices>
+</View>

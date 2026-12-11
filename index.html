@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>封面试验台</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top"><div class="frame top-row">
+    <a class="brand" href="/" aria-label="封面试验台首页"><span class="mark" aria-hidden="true"></span>封面试验台</a>
+    <nav id="navigation" aria-label="工作区"><button id="work-tab" aria-current="page">生成与送审</button><button id="results-tab">评审结果</button></nav>
+    <span class="local">本地工作区</span>
+  </div></header>
+  <main class="frame">
+    <section id="workspace">
+      <div class="intro">
+        <div><h1>哪张封面可以发布？</h1><p>用同一张商品原图准备两版封面，匿名对比商品形状、包装文字和裁切。</p></div>
+        <button class="secondary" id="demo" disabled>使用演示样例</button>
+      </div>
+      <div class="work-grid">
+        <form id="create" class="settings sheet">
+          <div class="sheet-head"><h2>创建对比</h2><span id="connection" class="status">检查 ComfyUI…</span></div>
+          <label>商品名称<input name="title" placeholder="例如：蓝色面霜 50 mL" maxlength="80" required></label>
+          <div class="fields"><label>封面规格<select name="ratio"><option value="1:1">1:1 方形</option><option value="3:4">3:4 竖版</option></select></label>
+          <label>第二版来源<select id="mode" name="mode"><option value="manual">上传已有图</option><option value="comfy">ComfyUI 生成</option></select></label></div>
+          <label>商品原图<input name="reference" type="file" accept="image/png,image/jpeg,image/webp" required></label>
+          <label>基线封面<input name="baseline" type="file" accept="image/png,image/jpeg,image/webp" required></label>
+          <label id="candidate-field">候选封面<input name="candidate" type="file" accept="image/png,image/jpeg,image/webp" required></label>
+          <label id="instruction-field" hidden>生成要求<textarea name="instruction" rows="3" placeholder="描述背景、光线及需要保留的商品细节"></textarea></label>
+          <label>基线制作耗时（秒，可选）<input name="baselineSeconds" type="number" min="1" step="1" placeholder="有实测记录时填写"></label>
+          <button class="primary" id="submit-create">创建评审任务</button>
+          <p id="create-status" class="message" role="status"></p>
+        </form>
+        <section class="sheet preview" aria-labelledby="preview-heading">
+          <div class="sheet-head"><div><h2 id="preview-heading">画面对照</h2><p id="preview-subtitle">演示 · TIDE 面霜</p></div><span class="status" id="ratio">1:1</span></div>
+          <div class="preview-images" id="preview-images"></div>
+          <div class="review-links" id="review-links" hidden>
+            <button class="primary" id="open-review">打开盲评</button>
+            <button class="secondary" id="copy-review">复制评审链接</button>
+            <button class="secondary" id="export-task">下载 Label Studio 任务</button>
+            <p class="message" id="link-status" role="status"></p>
+          </div>
+          <p id="preview-help" class="footnote">演示图片为生成素材。选择「使用演示样例」即可体验送审。</p>
+        </section>
+      </div>
+    </section>
+    <section id="results" hidden>
+      <div class="intro"><div><h1>评审结果</h1><p>查看发布选择、常见问题和每组封面的评审数。</p></div>
+        <button class="secondary" id="import-button">导入 Label Studio 结果</button>
+        <input type="file" hidden id="import-file" accept=".json,application/json">
+      </div>
+      <p id="results-status" class="message" role="status"></p>
+      <div id="result-list"></div>
+    </section>
+    <section id="blind" hidden>
+      <div class="intro"><div><h1 id="blind-title">封面盲评</h1><p>对照商品原图，判断两版封面是否可以直接发布。</p></div></div>
+      <p id="blind-status" class="message" role="status"></p>
+      <form id="blind-form" hidden>
+        <div class="blind-grid" id="blind-images"></div>
+        <fieldset class="sheet verdict"><legend>发布选择</legend>
+          <label><input type="radio" name="choice" value="A" required> A 可以发布</label>
+          <label><input type="radio" name="choice" value="B"> B 可以发布</label>
+          <label><input type="radio" name="choice" value="tie"> 两版都可以</label>
+          <label><input type="radio" name="choice" value="neither"> 两版都不行</label>
+        </fieldset>
+        <button class="primary" id="submit-vote">提交评审</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
